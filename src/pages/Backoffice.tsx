@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { Search, Plus, ArrowDownUp, TrendingUp, AlertTriangle, ShieldCheck, Tag, ArrowRightLeft, Box, Pencil } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 import { mockInventory, type ProductDetail } from '../data/mockInventory';
-import { mockSuppliers } from '../data/mockSuppliers';
+
 import { mockWarehouses, type WarehouseDetail } from '../data/mockWarehouses';
 
 export default function Backoffice({ role }: { role: 'admin' | 'cashier' }) {
