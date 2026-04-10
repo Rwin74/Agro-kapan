@@ -18,9 +18,9 @@ import SalesHistory from '@/pages/SalesHistory';
 
 function MainLayout({ role }: { role: 'admin' | 'cashier' }) {
   return (
-    <div className="flex h-screen bg-agro-900 overflow-hidden text-gray-200 font-sans">
+    <div className="flex h-screen bg-slate-50 overflow-hidden text-slate-800 font-sans">
       <Sidebar role={role} />
-      <div className="flex-1 flex flex-col h-full bg-agro-800 rounded-l-3xl shadow-2xl overflow-hidden border-l border-white/5 relative">
+      <div className="flex-1 flex flex-col h-full bg-white rounded-l-3xl shadow-2xl overflow-hidden border-l border-slate-200 relative">
         <Header />
         <main className="flex-1 overflow-y-auto p-6 scroll-smooth">
           <Routes>

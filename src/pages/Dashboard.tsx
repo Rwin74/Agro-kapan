@@ -99,24 +99,24 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       {/* HEADER & CONTROLS */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-agro-900 border border-white/5 p-4 rounded-2xl shadow-xl">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-slate-50 border border-slate-200 p-4 rounded-2xl shadow-xl">
         <div>
-          <h2 className="text-2xl font-bold tracking-tight text-white mb-1">Finansal Özet Paneli</h2>
-          <p className="text-gray-400 text-sm">Satış, Ciro ve Kârlılığınızı tek bir noktadan analiz edin.</p>
+          <h2 className="text-2xl font-bold tracking-tight text-slate-800 mb-1">Finansal Özet Paneli</h2>
+          <p className="text-slate-500 text-sm">Satış, Ciro ve Kârlılığınızı tek bir noktadan analiz edin.</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-4">
           {/* DATE PICKER */}
-          <div className="flex items-center gap-2 bg-black/30 border border-white/10 rounded-xl p-1">
-            <CalendarRange size={16} className="text-gray-400 ml-2" />
+          <div className="flex items-center gap-2 bg-slate-100 border border-slate-200 rounded-xl p-1">
+            <CalendarRange size={16} className="text-slate-500 ml-2" />
             <select
               value={dateFilter}
               onChange={(e) => setDateFilter(e.target.value)}
-              className="bg-transparent text-sm text-white outline-none cursor-pointer pr-4 py-1.5"
+              className="bg-transparent text-sm text-slate-800 outline-none cursor-pointer pr-4 py-1.5"
             >
-              <option value="1A" className="bg-agro-800">Son 1 Ay</option>
-              <option value="3A" className="bg-agro-800">Son 3 Ay</option>
-              <option value="6A" className="bg-agro-800">Son 6 Ay (Tam)</option>
+              <option value="1A" className="bg-white">Son 1 Ay</option>
+              <option value="3A" className="bg-white">Son 3 Ay</option>
+              <option value="6A" className="bg-white">Son 6 Ay (Tam)</option>
             </select>
           </div>
 
@@ -131,7 +131,7 @@ export default function Dashboard() {
           </button>
           <button
             onClick={handleExportExcel}
-            className="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 px-4 py-2 rounded-xl text-sm font-bold border border-emerald-500/20 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.1)]"
+            className="bg-blue-700/10 hover:bg-blue-700/20 text-blue-600 px-4 py-2 rounded-xl text-sm font-bold border border-blue-700/20 transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(16,185,129,0.1)]"
           >
             <Download size={16} /> Excel İndir
           </button>
@@ -139,41 +139,41 @@ export default function Dashboard() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-        <div className="bg-agro-900 border border-white/5 rounded-2xl p-6 shadow-xl relative overflow-hidden group">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-xl relative overflow-hidden group">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <p className="text-gray-500 text-xs font-mono uppercase tracking-widest">GÜNLÜK NET KÂR</p>
-              <h3 className="text-3xl font-bold text-white mt-1">12,450 <span className="text-sm font-medium text-gray-400">₺</span></h3>
+              <p className="text-slate-500 text-xs font-mono uppercase tracking-widest">GÜNLÜK NET KÂR</p>
+              <h3 className="text-3xl font-bold text-slate-800 mt-1">12,450 <span className="text-sm font-medium text-slate-500">₺</span></h3>
             </div>
-            <div className="p-3 bg-emerald-500/10 rounded-xl border border-emerald-500/20 group-hover:bg-emerald-500/20 transition-colors">
-              <TrendingUp className="text-emerald-400 w-5 h-5 group-hover:text-emerald-300 transition-colors" />
+            <div className="p-3 bg-blue-700/10 rounded-xl border border-blue-700/20 group-hover:bg-blue-700/20 transition-colors">
+              <TrendingUp className="text-blue-600 w-5 h-5 group-hover:text-blue-300 transition-colors" />
             </div>
           </div>
-          <p className="text-xs text-emerald-400/80 font-bold">+18% (Alış-Satış Marjından)</p>
-          <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+          <p className="text-xs text-blue-600/80 font-bold">+18% (Alış-Satış Marjından)</p>
+          <div className="absolute -bottom-10 -right-10 w-32 h-32 bg-blue-700/5 rounded-full blur-3xl pointer-events-none" />
         </div>
 
-        <div className="bg-agro-900 border border-white/5 rounded-2xl p-6 shadow-xl relative overflow-hidden group">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-xl relative overflow-hidden group">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <p className="text-gray-500 text-xs font-mono uppercase tracking-widest">AYLIK CİRO</p>
-              <h3 className="text-3xl font-bold text-white mt-1">245,000 <span className="text-sm font-medium text-gray-400">₺</span></h3>
+              <p className="text-slate-500 text-xs font-mono uppercase tracking-widest">AYLIK CİRO</p>
+              <h3 className="text-3xl font-bold text-slate-800 mt-1">245,000 <span className="text-sm font-medium text-slate-500">₺</span></h3>
             </div>
-            <div className="p-3 bg-white/5 rounded-xl border border-white/10 group-hover:bg-white/10 transition-colors">
-              <Wallet className="text-gray-400 w-5 h-5 group-hover:text-white transition-colors" />
+            <div className="p-3 bg-white/5 rounded-xl border border-slate-200 group-hover:bg-white/10 transition-colors">
+              <Wallet className="text-slate-500 w-5 h-5 group-hover:text-slate-800 transition-colors" />
             </div>
           </div>
-          <p className="text-xs text-gray-500 font-medium">Satış Toplamı (KDV Dahil)</p>
+          <p className="text-xs text-slate-500 font-medium">Satış Toplamı (KDV Dahil)</p>
         </div>
 
-        <div className="bg-agro-900 border border-white/5 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl p-6 shadow-xl relative overflow-hidden">
           <div className="flex justify-between items-start mb-4">
             <div>
-              <p className="text-gray-500 text-xs font-mono uppercase tracking-widest">GTS HAZIR BEKLEYEN</p>
-              <h3 className="text-3xl font-bold text-white mt-1">14 <span className="text-sm font-medium text-gray-400">Fatura</span></h3>
+              <p className="text-slate-500 text-xs font-mono uppercase tracking-widest">GTS HAZIR BEKLEYEN</p>
+              <h3 className="text-3xl font-bold text-slate-800 mt-1">14 <span className="text-sm font-medium text-slate-500">Fatura</span></h3>
             </div>
-            <div className="p-3 bg-white/5 rounded-xl border border-white/10">
-              <BarChart3 className="text-gray-400 w-5 h-5" />
+            <div className="p-3 bg-white/5 rounded-xl border border-slate-200">
+              <BarChart3 className="text-slate-500 w-5 h-5" />
             </div>
           </div>
           <p className="text-xs text-amber-500 font-medium animate-pulse">Servis yavaş. Devam ediliyor.</p>
@@ -196,10 +196,10 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 pb-6">
 
         {/* Net Profit Chart */}
-        <div className="bg-agro-900 border border-white/5 rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col h-[400px]">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col h-[400px]">
           <div className="mb-6">
-            <h3 className="text-lg font-bold text-white tracking-wide">Büyüme ve Kâr Marjı</h3>
-            <p className="text-xs text-gray-500 font-medium">Alış ve Satış fiyatları baz alınarak elde edilen Brüt Ciro ve Net Kâr grafiği.</p>
+            <h3 className="text-lg font-bold text-slate-800 tracking-wide">Büyüme ve Kâr Marjı</h3>
+            <p className="text-xs text-slate-500 font-medium">Alış ve Satış fiyatları baz alınarak elde edilen Brüt Ciro ve Net Kâr grafiği.</p>
           </div>
 
           <div className="flex-1 w-full min-h-0">
@@ -231,10 +231,10 @@ export default function Dashboard() {
         </div>
 
         {/* Weekly Sales Bar Chart */}
-        <div className="bg-agro-900 border border-white/5 rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col h-[400px]">
+        <div className="bg-slate-50 border border-slate-200 rounded-2xl shadow-xl overflow-hidden p-6 flex flex-col h-[400px]">
           <div className="mb-6">
-            <h3 className="text-lg font-bold text-white tracking-wide">Haftalık Satış Hacmi (POS)</h3>
-            <p className="text-xs text-gray-500 font-medium">POS Terminali üzerinden kesilen fiili fatura adetleri.</p>
+            <h3 className="text-lg font-bold text-slate-800 tracking-wide">Haftalık Satış Hacmi (POS)</h3>
+            <p className="text-xs text-slate-500 font-medium">POS Terminali üzerinden kesilen fiili fatura adetleri.</p>
           </div>
 
           <div className="flex-1 w-full min-h-0">
@@ -257,21 +257,21 @@ export default function Dashboard() {
 
       {/* CRON JOB / SKT WARNING BANNER */}
       {expiringProducts.length > 0 && (
-        <div className="mt-6 bg-[#1a0f0f] border border-red-500/20 rounded-xl p-4 xl:p-5">
+        <div className="mt-6 bg-red-50 border border-red-500/20 rounded-xl p-4 xl:p-5">
           <div className="flex items-center gap-2 mb-3">
             <AlertTriangle size={18} className="text-red-400" />
             <h3 className="text-sm font-bold text-red-400 uppercase tracking-widest">S.K.T. Kritik Eşik Uyarısı</h3>
             <span className="bg-red-500/10 text-red-400 text-xs font-bold px-2 py-0.5 rounded-full border border-red-500/20">{expiringProducts.length} Ürün</span>
           </div>
 
-          <div className="bg-black/30 rounded-lg overflow-hidden border border-white/5">
+          <div className="bg-slate-100 rounded-lg overflow-hidden border border-slate-200">
             <table className="w-full text-left text-sm">
               <tbody className="divide-y divide-white/5">
                 {expiringProducts.map(ep => (
                   <tr key={ep.id} className="hover:bg-red-500/[0.02] transition-colors">
-                    <td className="py-3 px-4 font-semibold text-gray-200">
+                    <td className="py-3 px-4 font-semibold text-slate-800">
                       {ep.name}
-                      {ep.lotNumber && <span className="text-[11px] text-gray-500 font-mono ml-3 uppercase tracking-wider py-0.5 px-1.5 bg-white/5 rounded">LOT: {ep.lotNumber}</span>}
+                      {ep.lotNumber && <span className="text-[11px] text-slate-500 font-mono ml-3 uppercase tracking-wider py-0.5 px-1.5 bg-white/5 rounded">LOT: {ep.lotNumber}</span>}
                     </td>
                     <td className="py-3 px-4 text-right">
                       {ep.daysLeft < 0 ? (

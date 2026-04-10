@@ -78,11 +78,11 @@ export default function Products() {
     <div className="space-y-6 flex flex-col h-full">
        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
          <div>
-            <h2 className="text-2xl font-bold tracking-tight text-white mb-1">Stok Motoru</h2>
-            <p className="text-gray-400 text-sm">Barkod okutularak asenkron stok düşümü yapabilirsiniz.</p>
+            <h2 className="text-2xl font-bold tracking-tight text-slate-800 mb-1">Stok Motoru</h2>
+            <p className="text-slate-500 text-sm">Barkod okutularak asenkron stok düşümü yapabilirsiniz.</p>
          </div>
          <div className="flex gap-3">
-            <button className="bg-white/5 hover:bg-white/10 text-white px-4 py-2 rounded-xl text-sm font-medium border border-white/10 transition-colors flex items-center gap-2">
+            <button className="bg-white/5 hover:bg-white/10 text-slate-800 px-4 py-2 rounded-xl text-sm font-medium border border-slate-200 transition-colors flex items-center gap-2">
               <RefreshCw size={16} /> Senkronize
             </button>
             <button className="bg-agro-accent text-agro-900 px-4 py-2 rounded-xl text-sm font-bold shadow-lg hover:shadow-agro-accent/20 transition-all flex items-center gap-2">
@@ -102,31 +102,31 @@ export default function Products() {
          />
        </form>
 
-       <div className="bg-agro-900 rounded-2xl border border-white/5 flex-1 overflow-hidden flex flex-col">
-          <div className="p-4 border-b border-white/5 flex justify-between items-center bg-black/20">
+       <div className="bg-slate-50 rounded-2xl border border-slate-200 flex-1 overflow-hidden flex flex-col">
+          <div className="p-4 border-b border-slate-200 flex justify-between items-center bg-slate-100">
              <div className="relative w-full max-w-sm">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500" />
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
                 <input 
                   type="text" 
                   placeholder="Ürün Ara (İsim veya Barkod)"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  className="w-full bg-agro-800 border border-white/10 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:ring-1 focus:ring-agro-accent focus:border-agro-accent/50 transition-all"
+                  className="w-full bg-white border border-slate-200 rounded-xl pl-9 pr-4 py-2 text-sm text-slate-800 placeholder-gray-500 focus:ring-1 focus:ring-agro-accent focus:border-agro-accent/50 transition-all"
                 />
              </div>
-             <span className="text-xs text-gray-500 hidden sm:inline-block">Okuyucu Bekleniyor... DİT 👉🏼</span>
+             <span className="text-xs text-slate-500 hidden sm:inline-block">Okuyucu Bekleniyor... DİT 👉🏼</span>
           </div>
 
           <div className="flex-1 overflow-y-auto w-full p-4">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                {filteredProducts.map((p) => (
-                 <div key={p.id} className="bg-agro-800 border-l border-b border-white/5 border-t border-r border-t-white/10 border-r-white/10 rounded-xl p-5 hover:bg-white/[0.03] transition-colors relative group">
-                    <p className="font-mono text-xs tracking-wider text-gray-500 mb-2">{p.barcode}</p>
-                    <h4 className="font-semibold text-gray-100 text-lg">{p.name}</h4>
+                 <div key={p.id} className="bg-white border-l border-b border-slate-200 border-t border-r border-t-white/10 border-r-white/10 rounded-xl p-5 hover:bg-white/[0.03] transition-colors relative group">
+                    <p className="font-mono text-xs tracking-wider text-slate-500 mb-2">{p.barcode}</p>
+                    <h4 className="font-semibold text-slate-800 text-lg">{p.name}</h4>
                     
                     <div className="mt-4 flex items-center justify-between">
-                       <span className="text-xs font-medium text-gray-400">KALAN STOK</span>
-                       <span className={`text-2xl font-bold ${p.stock <= 5 ? 'text-red-400' : 'text-white'}`}>
+                       <span className="text-xs font-medium text-slate-500">KALAN STOK</span>
+                       <span className={`text-2xl font-bold ${p.stock <= 5 ? 'text-red-400' : 'text-slate-800'}`}>
                          {p.stock}
                        </span>
                     </div>

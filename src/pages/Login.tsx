@@ -53,7 +53,7 @@ export default function Login({ onLogin }: LoginProps) {
 
   if (success) {
     return (
-      <div className="flex h-screen w-screen items-center justify-center bg-agro-900">
+      <div className="flex h-screen w-screen items-center justify-center bg-slate-50">
         <motion.div 
           initial={{ scale: 0.8, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
@@ -71,7 +71,7 @@ export default function Login({ onLogin }: LoginProps) {
             initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ delay: 0.4 }}
-            className="text-2xl font-semibold text-white tracking-wide"
+            className="text-2xl font-semibold text-slate-800 tracking-wide"
           >
             {role === 'admin' ? 'Yönetici Girişi Onaylandı' : 'Personel Girişi Onaylandı'}
           </motion.h2>
@@ -79,7 +79,7 @@ export default function Login({ onLogin }: LoginProps) {
              initial={{ y: 20, opacity: 0 }}
              animate={{ y: 0, opacity: 1 }}
              transition={{ delay: 0.5 }}
-             className="text-gray-400 mt-2"
+             className="text-slate-500 mt-2"
           >
             Yönlendiriliyorsunuz...
           </motion.p>
@@ -89,7 +89,7 @@ export default function Login({ onLogin }: LoginProps) {
   }
 
   return (
-    <div className="flex h-screen w-screen bg-agro-900 items-center justify-center p-6 select-none relative overflow-hidden">
+    <div className="flex h-screen w-screen bg-slate-50 items-center justify-center p-6 select-none relative overflow-hidden">
       {/* Background glow effects for premium look */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-agro-accent/5 rounded-full blur-[100px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
@@ -97,27 +97,27 @@ export default function Login({ onLogin }: LoginProps) {
       <motion.div 
         initial={{ y: 20, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        className="w-full max-w-md bg-agro-800/80 backdrop-blur-xl border border-white/10 rounded-3xl p-8 shadow-2xl relative z-10"
+        className="w-full max-w-md bg-white/80 backdrop-blur-xl border border-slate-200 rounded-3xl p-8 shadow-2xl relative z-10"
       >
         <div className="flex flex-col items-center text-center space-y-2 mb-8">
-          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-agro-800 to-agro-700 border border-white/5 flex items-center justify-center shadow-lg mb-4">
-            <ShieldAlert className="text-gray-300 w-8 h-8" />
+          <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-agro-800 to-agro-700 border border-slate-200 flex items-center justify-center shadow-lg mb-4">
+            <ShieldAlert className="text-slate-600 w-8 h-8" />
           </div>
-          <h1 className="text-3xl font-bold text-white tracking-tight">AGRO-KAPAN v3</h1>
-          <p className="text-sm text-gray-400">Güvenli Giriş Sistemi</p>
+          <h1 className="text-3xl font-bold text-slate-800 tracking-tight">AGRO-KAPAN v3</h1>
+          <p className="text-sm text-slate-500">Güvenli Giriş Sistemi</p>
         </div>
 
         <div className="space-y-6">
-          <div className="flex items-center justify-between text-xs font-mono text-gray-500 bg-black/30 p-3 rounded-xl border border-white/5">
+          <div className="flex items-center justify-between text-xs font-mono text-slate-500 bg-slate-100 p-3 rounded-xl border border-slate-200">
              <div className="flex items-center gap-2">
                 <Cpu size={14} />
                 <span>CİHAZ KİMLİĞİ (HWID):</span>
              </div>
-             <span className="text-gray-300 truncate max-w-[120px]">{hwid}</span>
+             <span className="text-slate-600 truncate max-w-[120px]">{hwid}</span>
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-medium text-gray-400 uppercase tracking-wider ml-1 flex items-center gap-2">
+            <label className="text-xs font-medium text-slate-500 uppercase tracking-wider ml-1 flex items-center gap-2">
               <Lock size={14} /> Kişisel Şifre (PIN)
             </label>
             <input 
@@ -127,9 +127,9 @@ export default function Login({ onLogin }: LoginProps) {
               placeholder="••••"
               maxLength={4}
               onKeyDown={(e) => e.key === 'Enter' && handleActivate()}
-              className="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-white font-mono placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-agro-accent/50 transition-all font-bold tracking-[0.5em] text-center text-2xl"
+              className="w-full bg-slate-50 border border-slate-200 rounded-xl px-4 py-3 text-slate-800 font-mono placeholder-gray-600 focus:outline-none focus:ring-2 focus:ring-agro-accent/50 transition-all font-bold tracking-[0.5em] text-center text-2xl"
             />
-            <p className="text-[10px] text-gray-500 text-center mt-2">Patron: 1923 | Personel: 0000</p>
+            <p className="text-[10px] text-slate-500 text-center mt-2">Patron: 1923 | Personel: 0000</p>
           </div>
 
           <button 

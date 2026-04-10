@@ -1,13 +1,16 @@
 :root {
-  --color-agro-900: #0a0a0a;
-  --color-agro-800: #141414;
-  --color-agro-700: #1e1e1e;
-  --color-agro-accent: #10b981;
+  --color-agro-900: #f8fafc; /* slate-50 */
+  --color-agro-800: #f1f5f9; /* slate-100 */
+  --color-agro-700: #e2e8f0; /* slate-200 */
+  --color-agro-accent: #10b981; /* soft emerald/green */
+  --color-text-main: #1e293b; /* slate-800 */
+  --color-text-muted: #64748b; /* slate-500 */
 }
 
 body {
   background-color: var(--color-agro-900);
-  color: #e5e7eb;
+  color: var(--color-text-main);
+  font-family: 'Inter', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow: hidden;
