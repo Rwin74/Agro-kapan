@@ -17,12 +17,14 @@ import Customers from '@/pages/Customers';
 import SalesHistory from '@/pages/SalesHistory';
 
 function MainLayout({ role }: { role: 'admin' | 'cashier' }) {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
   return (
     <div className="flex h-screen bg-slate-50 overflow-hidden text-slate-800 font-sans">
-      <Sidebar role={role} />
-      <div className="flex-1 flex flex-col h-full bg-white rounded-l-3xl shadow-2xl overflow-hidden border-l border-slate-200 relative">
-        <Header />
-        <main className="flex-1 overflow-y-auto p-6 scroll-smooth">
+      <Sidebar role={role} isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <div className="flex-1 flex flex-col h-full bg-white md:rounded-l-3xl shadow-2xl overflow-hidden md:border-l border-slate-200 relative w-full">
+        <Header onMenuClick={() => setSidebarOpen(true)} />
+        <main className="flex-1 overflow-y-auto p-4 md:p-6 scroll-smooth">
           <Routes>
              {role === 'admin' && <Route path="/" element={<Dashboard />} />}
              <Route path="/pos" element={<PosTerminal />} />

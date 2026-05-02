@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Settings, LayoutDashboard, DatabaseZap, LogOut, ScanBarcode, Box, Users, History } from 'lucide-react';
+import { Settings, LayoutDashboard, DatabaseZap, LogOut, ScanBarcode, Box, Users, History, X } from 'lucide-react';
 
 const navItems = [
   { path: '/', name: 'Finansal Özet', icon: LayoutDashboard, adminOnly: true },
@@ -10,7 +10,7 @@ const navItems = [
   { path: '/settings', name: 'Ayarlar & Entegrasyon', icon: Settings, adminOnly: true },
 ];
 
-export default function Sidebar({ role }: { role: 'admin' | 'cashier' }) {
+export default function Sidebar({ role, isOpen, onClose }: { role: 'admin' | 'cashier', isOpen?: boolean, onClose?: () => void }) {
   const location = useLocation();
 
   const filteredNav = navItems.filter(item => {
@@ -19,17 +19,41 @@ export default function Sidebar({ role }: { role: 'admin' | 'cashier' }) {
   });
 
   return (
-    <aside className="w-64 flex flex-col justify-between py-6 px-4 bg-white border-r border-slate-200 shadow-sm z-20 relative">
-      <div>
-        <div className="flex items-center gap-3 px-2 mb-10">
-          <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
-            <DatabaseZap className="text-slate-600 w-6 h-6" />
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/50 z-40 md:hidden backdrop-blur-sm transition-opacity"
+          onClick={onClose}
+        />
+      )}
+
+      <aside className={`
+        fixed md:static inset-y-0 left-0 z-50
+        w-64 flex flex-col justify-between py-6 px-4 bg-white md:border-r border-slate-200 shadow-xl md:shadow-sm
+        transition-transform duration-300 ease-in-out
+        ${isOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
+      `}>
+        <div>
+          <div className="flex items-center justify-between mb-10 px-2">
+            <div className="flex items-center gap-3">
+              <div className="bg-white p-2 rounded-xl border border-slate-200 shadow-sm">
+                <DatabaseZap className="text-slate-600 w-6 h-6" />
+              </div>
+              <div>
+                <h1 className="text-lg font-bold tracking-widest text-slate-800">AGRO-KAPAN</h1>
+                <p className="text-[10px] text-slate-500 font-mono tracking-widest uppercase mt-0.5">V2 ERP & POS</p>
+              </div>
+            </div>
+            {onClose && (
+              <button 
+                onClick={onClose}
+                className="md:hidden p-2 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
+              >
+                <X size={20} />
+              </button>
+            )}
           </div>
-          <div>
-            <h1 className="text-lg font-bold tracking-widest text-slate-800">AGRO-KAPAN</h1>
-            <p className="text-[10px] text-slate-500 font-mono tracking-widest uppercase mt-0.5">V2 ERP & POS</p>
-          </div>
-        </div>
 
         <nav className="space-y-2">
           {filteredNav.map((item) => {
@@ -65,5 +89,6 @@ export default function Sidebar({ role }: { role: 'admin' | 'cashier' }) {
         Oturumu Kapat
       </button>
     </aside>
+    </>
   );
 }
